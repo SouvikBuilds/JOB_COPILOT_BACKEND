@@ -1,0 +1,48 @@
+
+[
+  {
+    "platform": "lever",
+    "slug": "merklescience",
+    "company": "Merkle Science"
+  },
+  {
+    "platform": "lever",
+    "slug": "Wayground",
+    "company": "Wayground"
+  },
+  {
+    "platform": "lever",
+    "slug": "weekdayworks",
+    "company": "Weekday"
+  },
+  {
+    "platform": "lever",
+    "slug": "fampay",
+    "company": "Fam"
+  },
+  {
+    "platform": "ashby",
+    "slug": "interview-kickstart",
+    "company": "Interview Kickstart"
+  },
+  {
+    "platform": "greenhouse",
+    "slug": "rubrik",
+    "company": "Rubrik"
+  },
+  {
+    "platform": "ashby",
+    "slug": "cynlr",
+    "company": "CynLr"
+  },
+  {
+    "platform": "ashby",
+    "slug": "sarvam",
+    "company": "Sarvam AI"
+  },
+  {
+    "platform": "lever",
+    "slug": "hevodata",
+    "company": "Hevo Data"
+  }
+]
