@@ -73,8 +73,8 @@ const updateJobStatus = async (req, res) => {
     const { jobId } = req.params;
     const { newStatus } = req.body;
 
-    if (!["approved", "rejected"].includes(newStatus)) {
-      throw new ApiError(400, "Status must be approved or rejected");
+    if (!["approved", "rejected", "applied"].includes(newStatus)) {
+      throw new ApiError(400, "Status must be approved, rejected or applied");
     }
 
     const response = await Job.findByIdAndUpdate(

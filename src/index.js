@@ -3,6 +3,7 @@ import { connectDB } from "./config/db.js";
 import { qdrantClient } from "./config/qdrant.js";
 
 import app from "./app.js";
+import { startCron } from "./jobs/daily.cron.js";
 
 const PORT = config.PORT || 4000;
 const embeddingSize = 384;
@@ -31,6 +32,7 @@ const initDB = async () => {
 connectDB()
   .then(async () => {
     await initDB();
+    startCron();
     app.listen(PORT, () => {
       console.log(`Server is running on http://localhost:${PORT}`);
     });
