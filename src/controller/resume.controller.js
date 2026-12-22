@@ -25,7 +25,7 @@ const uploadResume = async (req, res) => {
 
 const getResume = async (req, res) => {
   try {
-    const resume = await Resume.findOne();
+    const resume = await Resume.findOne().sort({ createdAt: -1 });
     return res
       .status(200)
       .json(new ApiResponse(200, resume, "Resume fetched successfully"));

@@ -8,6 +8,12 @@ const INCLUDE = [
   "entry level",
   "sde 1",
   "sde i",
+  "sde1",
+  "engineer 1",
+  "engineer i",
+  "developer 1",
+  "developer i",
+  "new grad",
   "associate",
 ];
 
@@ -45,7 +51,10 @@ const hasWord = (text, words) =>
 
 export const filterJobs = (jobs) =>
   jobs.filter((job) => {
-    const title = (job.title || "").toLowerCase();
+    const title = (job.title || "")
+      .toLowerCase()
+      .replace(/[-_\u2010-\u2015]/g, " ") // "SDE-1" -> "sde 1"
+      .replace(/\s+/g, " ");
     const location = (job.location || "").toLowerCase();
 
     if (!hasWord(title, INCLUDE)) return false;

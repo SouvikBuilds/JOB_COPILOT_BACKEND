@@ -2,6 +2,8 @@ import { searchResumeChunks } from "./embedding.service.js";
 import { SCORE_SYSTEM_PROMPT } from "../prompt/scoreJob.js";
 import { buildScoreUserPrompt } from "../prompt/scoreJob.js";
 import { ask_llm } from "./llm.service.js";
+import { countResumeChunks } from "./qdrant.service.js";
+import ApiError from "../utils/ApiError.js";
 
 import { Job } from "../models/job.model.js";
 
@@ -43,6 +45,11 @@ export const scoreJob = async (job) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export const scoreNewJobs = async (limit) => {
   try {
+    // Without a resume every score is meaningless, so leave the jobs as "new"
+    if ((await countResumeChunks()) === 0) {
+      throw new ApiError(400, "Upload a resume before scoring jobs");
+    }
+
     const jobs = await Job.find({ status: "new" }).limit(limit);
     let scored = 0;
     let failed = 0;
@@ -60,7 +67,7 @@ export const scoreNewJobs = async (limit) => {
 
     return { total: jobs.length, scored, failed };
   } catch (error) {
-    console.log("Error while fetching jobs: ", error);
+    console.log("Error while scoring new jobs: ", error);
     throw error;
   }
 };

@@ -1,37 +1,44 @@
 import { z } from "zod";
 
+// The LLM sometimes returns null or a number where we asked for a string
+const text = z
+  .union([z.string(), z.number()])
+  .nullish()
+  .transform((value) => String(value ?? ""));
+
+// Treats a missing or null list as empty and drops null items
+const list = (item) =>
+  z
+    .array(item.nullable())
+    .nullish()
+    .transform((items) => (items ?? []).filter((i) => i !== null && i !== ""));
+
 export const profileSchema = z.object({
-  name: z.string().default(""),
-  summary: z.string().default(""),
-  skills: z.array(z.string()).default([]),
-  roles: z.array(z.string()).default([]),
+  name: text,
+  summary: text,
+  skills: list(text),
+  roles: list(text),
   level: z.enum(["intern", "junior", "mid", "senior"]).catch("intern"),
-  experience: z
-    .array(
-      z.object({
-        company: z.string().default(""),
-        title: z.string().default(""),
-        duration: z.string().default(""),
-        bullets: z.array(z.string()).default([]),
-      }),
-    )
-    .default([]),
-  projects: z
-    .array(
-      z.object({
-        name: z.string().default(""),
-        techStack: z.array(z.string()).default([]),
-        bullets: z.array(z.string()).default([]),
-      }),
-    )
-    .default([]),
-  education: z
-    .array(
-      z.object({
-        institute: z.string().default(""),
-        degree: z.string().default(""),
-        year: z.string().default(""),
-      }),
-    )
-    .default([]),
+  experience: list(
+    z.object({
+      company: text,
+      title: text,
+      duration: text,
+      bullets: list(text),
+    }),
+  ),
+  projects: list(
+    z.object({
+      name: text,
+      techStack: list(text),
+      bullets: list(text),
+    }),
+  ),
+  education: list(
+    z.object({
+      institute: text,
+      degree: text,
+      year: text,
+    }),
+  ),
 });
