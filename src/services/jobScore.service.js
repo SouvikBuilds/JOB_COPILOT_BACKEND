@@ -12,7 +12,7 @@ export const scoreJob = async (job) => {
 
     const userPrompt = buildScoreUserPrompt(job, queryChunks);
 
-    const llmResponse = await ask_llm(SCORE_SYSTEM_PROMPT, userPrompt);
+    const llmResponse = await ask_llm(userPrompt, SCORE_SYSTEM_PROMPT);
 
     const rawScore = llmResponse?.score;
 

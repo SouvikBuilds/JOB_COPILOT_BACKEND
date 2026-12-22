@@ -1,4 +1,5 @@
 import multer from "multer";
+import ApiError from "../utils/ApiError.js";
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -14,7 +15,7 @@ const upload = multer({
   storage: storage,
   fileFilter: (req, file, cb) => {
     if (file.mimetype === "application/pdf") cb(null, true);
-    else cb(new Error("Only PDF files are allowed"));
+    else cb(new ApiError(400, "Only PDF files are allowed"));
   },
   limits: { fileSize: 5 * 1024 * 1024 },
 });

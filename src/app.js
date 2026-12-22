@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import resumeRouter from "./routes/resume.route.js";
 import jobRouter from "./routes/job.route.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 const app = express();
 
 app.use(
@@ -33,5 +34,8 @@ app.get("/", (req, res) => {
 
 app.use("/api/v1", resumeRouter);
 app.use("/api/v1", jobRouter);
+
+// Must stay last so it catches errors from every route above
+app.use(errorHandler);
 
 export default app;
