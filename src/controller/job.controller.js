@@ -4,6 +4,8 @@ import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import { filterJobs } from "../utils/filterJobs.js";
 
+import { scoreNewJobs } from "../services/jobScore.service.js";
+
 const getJobs = async (req, res) => {
   try {
     const filter = {};
@@ -45,4 +47,55 @@ const fetchJobs = async (req, res) => {
   }
 };
 
-export { getJobs, fetchJobs };
+const scoreJobs = async (req, res) => {
+  try {
+    const { limit } = req.query;
+
+    const actualLimit = Math.min(
+      Math.max(Math.floor(Number(limit)) || 20, 1),
+      50,
+    );
+
+    const response = await scoreNewJobs(actualLimit);
+
+    return res
+      .status(200)
+      .json(new ApiResponse(200, response, "Jobs scored successfully"));
+  } catch (error) {
+    console.log("Error while scoring Jobs in controller: ", error);
+    if (error instanceof ApiError) throw error;
+    throw new ApiError(500, "Error while scoring jobs in controller");
+  }
+};
+
+const updateJobStatus = async (req, res) => {
+  try {
+    const { jobId } = req.params;
+    const { newStatus } = req.body;
+
+    if (!["approved", "rejected"].includes(newStatus)) {
+      throw new ApiError(400, "Status must be approved or rejected");
+    }
+
+    const response = await Job.findByIdAndUpdate(
+      jobId,
+      { status: newStatus },
+      { new: true },
+    );
+
+    if (!response) {
+      throw new ApiError(404, "Job not found");
+    }
+
+    return res
+      .status(200)
+      .json(new ApiResponse(200, response, "Job Updated Successfully"));
+  } catch (error) {
+    console.log("Error while updating job status: ", error);
+    if (error instanceof ApiError) throw error;
+
+    throw new ApiError(500, "Error while updating job status");
+  }
+};
+
+export { getJobs, fetchJobs, scoreJobs, updateJobStatus };
